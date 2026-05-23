@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Mental Health Burnout Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container" style="padding: 30px; max-width: 500px; margin: 40px auto; font-family: Arial, sans-serif; background-color: #ffffff; border-radius: 8px; box-shadow: 0px 4px 15px rgba(0,0,0,0.1);">
+        <h2 style="color: #2b7a78; border-bottom: 2px solid #2b7a78; padding-bottom: 10px; margin-top:0;">AI Burnout Detection</h2>
+        
+        <form action="/predict" method="POST" style="margin-top: 20px;">
+            <!-- 1. Email Address Identification -->
+            <div style="margin-bottom: 15px;">
+                <label style="display:block; font-weight:bold; margin-bottom:5px;">Email Address:</label>
+                <input type="email" name="email" required style="width:95%; padding:10px; border:1px solid #ccc; border-radius:4px;">
+            </div>
+
+            <!-- 2. Select Language Dynamic Selection Block -->
+            <div style="margin-bottom: 20px;">
+                <label style="display:block; font-weight:bold; margin-bottom:5px;">Select Output Language:</label>
+                <select name="language" style="width:100%; padding:10px; border:1px solid #ccc; border-radius:4px; background:#fff; font-size:14px;">
+                    <option value="en">English</option>
+                    <option value="te">Telugu (తెలుగు)</option>
+                    <option value="hi">Hindi (हिन्दी)</option>
+                    <option value="ta">Tamil (தமிழ்)</option>
+                    <option value="kn">Kannada (ಕನ್ನಡ)</option>
+                    <option value="ml">Malayalam (മലയാളം)</option>
+                    <option value="fr">French (Français)</option>
+                    <option value="es">Spanish (Español)</option>
+                    <option value="de">German (Deutsch)</option>
+                    <option value="ja">Japanese (日本語)</option>
+                </select>
+            </div>
+
+            <hr style="border:0; border-top:1px solid #eee; margin:20px 0;">
+
+            <!-- 3. Metrics Submission Framework Controls -->
+            <div style="margin-bottom: 15px;">
+                <label style="display:block; font-weight:bold; margin-bottom:5px;">Sleep Hours per Day:</label>
+                <input type="number" name="sleep_hours" step="0.1" required style="width:95%; padding:10px; border:1px solid #ccc; border-radius:4px;">
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label style="display:block; font-weight:bold; margin-bottom:5px;">Physical Activity (Hours/Day):</label>
+                <input type="number" name="physical_activity" step="0.1" required style="width:95%; padding:10px; border:1px solid #ccc; border-radius:4px;">
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label style="display:block; font-weight:bold; margin-bottom:5px;">Work Hours per Day:</label>
+                <input type="number" name="work_hours" step="0.1" required style="width:95%; padding:10px; border:1px solid #ccc; border-radius:4px;">
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="display:block; font-weight:bold; margin-bottom:5px;">Daily Screen Time (Hours):</label>
+                <input type="number" name="screen_time" step="0.1" required style="width:95%; padding:10px; border:1px solid #ccc; border-radius:4px;">
+            </div>
+
+            <button type="submit" style="width:100%; padding:12px; background-color:#2b7a78; color:white; border:none; border-radius:4px; font-size:16px; font-weight:bold; cursor:pointer;">Predict Burnout</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container" style="padding:30px; max-width:600px; margin:40px auto; font-family:Arial, sans-serif; background:#ffffff; border-radius:8px; box-shadow:0px 4px 15px rgba(0,0,0,0.1); text-align:left;">
+        
+        <!-- Translated Title Heading -->
+        <h1 style="color:#2b7a78; font-size:28px; margin-top:0; margin-bottom:25px; border-bottom:2px solid #eee; padding-bottom:10px;">{{ lbl.title }}</h1>
+        
+        <!-- Translated Burnout Level Level Indicators -->
+        <div style="font-size:18px; margin-bottom:20px;">
+            <p><b>{{ lbl.level }}:</b> <span style="font-weight:bold; color:#ff3333;">{{ burnout }}</span></p>
+        </div>
+
+        <!-- Dynamic Main Reason Paragraph -->
+        <div style="font-size:16px; margin-bottom:20px; line-height:1.6;">
+            <p><b>{{ lbl.reason }}:</b></p>
+            <p style="color:#222; background:#f9f9f9; padding:12px; border-left:4px solid #2b7a78; margin-top:5px;">{{ reason }}</p>
+        </div>
+
+        <!-- Dynamic Preventive Suggestion Paragraph -->
+        <div style="font-size:16px; margin-bottom:30px; line-height:1.6;">
+            <p><b>{{ lbl.sug }}:</b></p>
+            <p style="color:#222; background:#f9f9f9; padding:12px; border-left:4px solid #ffcc00; margin-top:5px;">{{ suggestions }}</p>
+        </div>
+
+        <hr style="border:0; border-top:1px solid #eee; margin-bottom:20px;">
+
+        <!-- Feature Attribute Summary Grid (Completely translated based on language picked) -->
+        <div style="font-size:15px; color:#111; margin-bottom:25px; line-height:2.0; padding:15px; background:#fcfcfc; border-radius:4px; border:1px solid #eee;">
+            <h3 style="margin-top:0; margin-bottom:10px; color:#555; font-size:16px;">📊 {{ lbl.feat }}:</h3>
+            <p>🔹 <b>{{ lbl.mail_lbl }}:</b> {{ email_val }}</p>
+            <p>🔹 <b>{{ lbl.sleep_lbl }}:</b> {{ sleep_val }} {{ lbl.unit }}</p>
+            <p>🔹 <b>{{ lbl.activity_lbl }}:</b> {{ activity_val }} {{ lbl.unit }}</p>
+            <p>🔹 <b>{{ lbl.work_lbl }}:</b> {{ work_val }} {{ lbl.unit }}</p>
+            <p>🔹 <b>{{ lbl.screen_lbl }}:</b> {{ screen_val }} {{ lbl.unit }}</p>
+        </div>
+
+        <!-- Translated Routing Back Button Control -->
+        <a href="/" style="display:inline-block; padding:10px 25px; background-color:#3498db; color:white; text-decoration:none; border-radius:4px; font-weight:bold;">{{ lbl.btn }}</a>
+    </div>
+</body>
+</html>
